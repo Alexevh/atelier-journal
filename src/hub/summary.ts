@@ -26,7 +26,7 @@ export function hubSummary(projects: Project[], ideas: Idea[]): HubSummaryInput 
     if (p.status === 'finished' || p.status === 'sold') {
       // There is no completion date: the last session is the closest record.
       const last = p.entries.map((e) => e.date).filter(Boolean).sort().pop()
-      add(`terminada-${p.id}`, last ?? dayOf(p.createdAt), `Obra terminada: ${title}`, 'obra')
+      add(`terminada-${p.id}`, last ?? dayOf(p.createdAt), `Obra terminada: ${title}`, 'hito')
     }
   }
   for (const i of ideas) events.set(`idea-${i.id}`, { id: `idea-${i.id}`, date: dayOf(i.createdAt), description: 'Idea anotada', category: 'idea' })
