@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useApp } from './context/AppContext'
 import { useI18n } from './i18n/I18nContext'
 import { ensurePersistentStorage } from './utils/persistence'
+import { useHubSync } from './hub/useHubSync'
 import TopBar from './components/TopBar'
 import Gallery from './components/Gallery'
 import ProjectEditor from './components/ProjectEditor'
@@ -40,6 +41,7 @@ export default function App() {
   const { ready, toasts, dismissToast, getProject } = useApp()
   const { t } = useI18n()
   const [route, setRoute] = useState<Route>(() => parseHash())
+  useHubSync()
 
   // ask the browser to keep our local data safe from automatic eviction
   useEffect(() => {

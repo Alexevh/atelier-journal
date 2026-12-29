@@ -111,6 +111,10 @@ The Framing Studio offers two kinds of frames:
   scaling (rigid corners, stretched edges). CC0 requires no attribution, but
   credit where credit is due: thank you, Rijksmuseum.
 
+## Personal Hub
+
+On load and after every change, the app leaves an activity summary in the browser for [Personal Hub](https://alexevh.github.io/personal-hub/): painting sessions, works started or finished (with their title) and ideas. Images and notes are never included. The code lives in `src/hub/`. If the hub isn't there, the app works the same.
+
 ## Tech
 
 - React 18 + TypeScript, built with Vite

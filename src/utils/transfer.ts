@@ -1,6 +1,8 @@
 import { AppData, APP_DATA_VERSION, AppSettings, Idea, Project } from '../types'
 import { snapshotColorData } from '../sync/colorData'
 import { uid } from './id'
+import { publishHubBackup } from '../hub/hub-client'
+import { HUB_APP_ID } from '../hub/summary'
 
 function download(filename: string, content: string, mime: string) {
   const blob = new Blob([content], { type: mime })
@@ -71,8 +73,17 @@ export async function exportLibrary(data: AppData, settings?: AppSettings) {
     settings,
     colorTool,
   }
-  download(`atelier-library-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), 'application/json')
+  const fileName = `atelier-library-${payload.exportedAt.slice(0, 10)}.json`
+  download(fileName, JSON.stringify(payload, null, 2), 'application/json')
   markExported()
+  // Only a record that a backup was made; the file itself never goes through the hub.
+  void publishHubBackup(HUB_APP_ID, {
+    id: payload.exportedAt,
+    date: payload.exportedAt,
+    format: payload.type,
+    formatVersion: String(APP_DATA_VERSION),
+    fileName,
+  })
 }
 
 export interface ImportResult {
